@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes" ?>
+<CodeBlocks_project_file>
+	<FileVersion major="1" minor="6" />
+	<Project>
+		<Option title="proyecto_UBER" />
+		<Option pch_mode="2" />
+		<Option compiler="gcc" />
+		<Build>
+			<Target title="Debug">
+				<Option output="bin/Debug/proyecto_UBER" prefix_auto="1" extension_auto="1" />
+				<Option object_output="obj/Debug/" />
+				<Option type="1" />
+				<Option compiler="gcc" />
+				<Compiler>
+					<Add option="-g" />
+				</Compiler>
+			</Target>
+			<Target title="Release">
+				<Option output="bin/Release/proyecto_UBER" prefix_auto="1" extension_auto="1" />
+				<Option object_output="obj/Release/" />
+				<Option type="1" />
+				<Option compiler="gcc" />
+				<Compiler>
+					<Add option="-O2" />
+				</Compiler>
+				<Linker>
+					<Add option="-s" />
+				</Linker>
+			</Target>
+		</Build>
+		<Compiler>
+			<Add option="-Wall" />
+			<Add option="-fexceptions" />
+			<Add directory="include" />
+		</Compiler>
+		<Unit filename="include/conductor.h" />
+		<Unit filename="include/menu.h" />
+		<Unit filename="include/nodo.h" />
+		<Unit filename="include/pasajeros.h" />
+		<Unit filename="include/utilidades.h" />
+		<Unit filename="include/viajes.h" />
+		<Unit filename="include/zonas.h" />
+		<Unit filename="main.cpp" />
+		<Unit filename="src/utilidades.cpp" />
+		<Unit filename="src/viajes.cpp" />
+		<Unit filename="src/zonas.cpp" />
+		<Extensions />
+	</Project>
+</CodeBlocks_project_file>
