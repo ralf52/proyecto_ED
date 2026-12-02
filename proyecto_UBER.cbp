@@ -37,6 +37,7 @@
 		<Unit filename="include/menu.h" />
 		<Unit filename="include/nodo.h" />
 		<Unit filename="include/pasajeros.h" />
+		<Unit filename="include/teclado.h" />
 		<Unit filename="include/utilidades.h" />
 		<Unit filename="include/viajes.h" />
 		<Unit filename="include/zonas.h" />
