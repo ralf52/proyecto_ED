@@ -1,5 +1,4 @@
 #include <clocale>
-#include <conio.h>
 #include <iostream>
 
 #include "conductor.h"
@@ -295,7 +294,7 @@ int main()
         if (opcion != 12)
         {
             cout << "\nPresione Enter para volver al menu...";
-            while (_getch() != 13)
+            while (teclado::leer() != teclado::Enter)
             {
             }
         }

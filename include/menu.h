@@ -1,7 +1,8 @@
 #pragma once
-#include <conio.h>
 #include <iostream>
 #include <string>
+
+#include "teclado.h"
 
 using namespace std;
 
@@ -119,27 +120,23 @@ class Menu
             actual = actual->ant;
     }
 
-    // Navega con las flechas de Windows y selecciona con Enter.
+    // Navega con las flechas y selecciona con Enter.
     void seleccionar(int &opcion)
     {
         bool elegido = false;
         while (!elegido && actual != NULL)
         {
             mostrar();
-            int tecla = _getch();
-            if (tecla == 13)
+            int tecla = teclado::leer();
+            if (tecla == teclado::Enter)
             {
                 opcion = actual->numero;
                 elegido = true;
             }
-            else if (tecla == 224 || tecla == 0)
-            {
-                int flecha = _getch();
-                if (flecha == 77 || flecha == 80)
-                    navegarDerecha();
-                else if (flecha == 75 || flecha == 72)
-                    navegarIzquierda();
-            }
+            else if (tecla == teclado::Derecha)
+                navegarDerecha();
+            else if (tecla == teclado::Izquierda)
+                navegarIzquierda();
         }
     }
 };

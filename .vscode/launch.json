@@ -1,34 +1,34 @@
 {
-    // Use IntelliSense to learn about possible attributes.
-    // Hover to view descriptions of existing attributes.
-    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
-    "version": "0.2.0",
-    "configurations": [
+  // Use IntelliSense to learn about possible attributes.
+  // Hover to view descriptions of existing attributes.
+  // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Proyecto Visual: Debug Visualizer",
+      "type": "cppdbg",
+      "request": "launch",
+      "program": "${workspaceFolder}/proyecto_UBER.exe",
+      "args": [],
+      "stopAtEntry": false,
+      "cwd": "${workspaceFolder}",
+      "environment": [],
+      "externalConsole": false,
+      "MIMode": "gdb",
+      "miDebuggerPath": "gdb.exe",
+      "setupCommands": [
         {
-            "name": "Proyecto Visual: Debug Visualizer",
-            "type": "cppdbg",
-            "request": "launch",
-            "program": "${workspaceFolder}\\proyecto_UBER.exe",
-            "args": [],
-            "stopAtEntry": false,
-            "cwd": "${workspaceFolder}",
-            "environment": [],
-            "externalConsole": false,
-            "MIMode": "gdb",
-            "miDebuggerPath": "gdb.exe",
-            "setupCommands": [
-                {
-                    "description": "Imprimir cadenas completas sin el limite de GDB",
-                    "text": "set print elements 0",
-                    "ignoreFailures": false
-                },
-                {
-                    "description": "Evitar que GDB comprima valores repetidos",
-                    "text": "set print repeats 0",
-                    "ignoreFailures": false
-                }
-            ],
-            "preLaunchTask": "C/C++: g++.exe build project"
+          "description": "Imprimir cadenas completas sin el limite de GDB",
+          "text": "set print elements 0",
+          "ignoreFailures": false
+        },
+        {
+          "description": "Evitar que GDB comprima valores repetidos",
+          "text": "set print repeats 0",
+          "ignoreFailures": false
         }
-    ]
+      ],
+      "preLaunchTask": "C/C++: g++.exe build project"
+    }
+  ]
 }

@@ -1,8 +1,8 @@
 {
-    "[c]": {
-        "files.encoding": "windows1252"
-    },
-    "[cpp]": {
-        "files.encoding": "windows1252"
-    }
+  "[c]": {
+    "files.encoding": "windows1252"
+  },
+  "[cpp]": {
+    "files.encoding": "windows1252"
+  }
 }
