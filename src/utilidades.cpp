@@ -1,7 +1,12 @@
 #include "utilidades.h"
 
+#include <filesystem>
 #include <fstream>
 #include <iostream>
+#include <sstream>
+#include <stdexcept>
+#include <system_error>
+#include <vector>
 
 // ---------- Lectura validada ----------
 int leerEntero(string mensaje)
@@ -117,26 +122,158 @@ void guardarLog(string evento)
 }
 
 // ---------- Archivo CD: conductores.dat (registros de 60 bytes) ----------
-void guardarCatalogoCD(LDCircularEnc &conductores)
+bool cargarCatalogoCD(LDCircularEnc &conductores)
 {
+    const string ruta = "conductores.dat";
+    error_code error;
+    bool existe = filesystem::exists(ruta, error);
+    if (error)
+    {
+        cout << "No se pudo verificar conductores.dat: " << error.message()
+             << ".\n";
+        return false;
+    }
+    if (!existe)
+        return true;
+
+    ifstream archivo(ruta, ios::binary);
+    if (!archivo.is_open())
+    {
+        cout << "No se pudo abrir conductores.dat para cargarlo.\n";
+        return false;
+    }
+
+    vector<Conductor> registros;
+    char registro[60];
+    int numero = 0;
+    while (archivo.read(registro, sizeof(registro)))
+    {
+        numero++;
+        string contenido(registro, sizeof(registro));
+        while (!contenido.empty() && contenido.back() == ' ')
+            contenido.pop_back();
+
+        vector<string> campos;
+        string campo;
+        stringstream flujo(contenido);
+        while (getline(flujo, campo, '|'))
+            campos.push_back(campo);
+
+        if ((campos.size() != 3 && campos.size() != 5) ||
+            campos[0].empty() || campos[1].empty() || campos[2].empty())
+        {
+            cout << "Registro " << numero
+                 << " invalido en conductores.dat; no se guardara el catalogo.\n";
+            return false;
+        }
+
+        try
+        {
+            size_t caracteresLeidos = 0;
+            int codigo = stoi(campos[0], &caracteresLeidos);
+            if (caracteresLeidos != campos[0].size() || codigo <= 0)
+                throw invalid_argument("codigo invalido");
+
+            float calificacion = 0;
+            float tarifaBase = 0;
+            if (campos.size() == 5)
+            {
+                calificacion = stof(campos[3], &caracteresLeidos);
+                if (caracteresLeidos != campos[3].size() ||
+                    calificacion < 0 || calificacion > 5)
+                    throw invalid_argument("calificacion invalida");
+
+                tarifaBase = stof(campos[4], &caracteresLeidos);
+                if (caracteresLeidos != campos[4].size())
+                    throw invalid_argument("tarifa invalida");
+            }
+
+            for (size_t i = 0; i < registros.size(); i++)
+            {
+                if (registros[i].getCodigo() == codigo)
+                    throw invalid_argument("codigo duplicado");
+            }
+            if (registros.size() >= MAX_CONDUCTORES)
+                throw invalid_argument("se excedio el maximo de conductores");
+
+            registros.push_back(Conductor(codigo, campos[1], campos[2],
+                                          calificacion, tarifaBase));
+        }
+        catch (const exception &e)
+        {
+            cout << "Registro " << numero << " invalido en conductores.dat ("
+                 << e.what() << "); no se guardara el catalogo.\n";
+            return false;
+        }
+    }
+
+    if (!archivo.eof() || archivo.gcount() != 0)
+    {
+        cout << "conductores.dat contiene un registro incompleto o no se pudo "
+                "leer por completo; no se guardara el catalogo.\n";
+        return false;
+    }
+
+    for (size_t i = 0; i < registros.size(); i++)
+        conductores.agregar(registros[i]);
+    cout << "Conductores cargados: " << registros.size() << ".\n";
+    return true;
+}
+
+bool guardarCatalogoCD(LDCircularEnc &conductores)
+{
+    int total = conductores.getCantidad();
+    if (total > MAX_CONDUCTORES)
+    {
+        cout << "No se guardo conductores.dat: se excedio el maximo de "
+                "conductores.\n";
+        return false;
+    }
+
+    Conductor arreglo[MAX_CONDUCTORES];
+    conductores.copiarA(arreglo, total);
+    vector<string> registros;
+    for (int i = 0; i < total; i++)
+    {
+        string proveedor = arreglo[i].getProveedor();
+        string nombre = arreglo[i].getNombre();
+        if (proveedor.find('|') != string::npos ||
+            nombre.find('|') != string::npos)
+        {
+            cout << "No se guardo conductores.dat: proveedor y nombre no "
+                    "pueden contener '|'.\n";
+            return false;
+        }
+
+        string registro =
+            to_string(arreglo[i].getCodigo()) + "|" + proveedor + "|" +
+            nombre + "|" + to_string(arreglo[i].getCalificacion()) + "|" +
+            to_string(arreglo[i].getTarifaBase());
+        if (registro.size() > 60)
+        {
+            cout << "No se guardo conductores.dat: el registro del conductor "
+                 << arreglo[i].getCodigo() << " excede 60 bytes.\n";
+            return false;
+        }
+        registro.resize(60, ' ');
+        registros.push_back(registro);
+    }
+
     ofstream archivo("conductores.dat", ios::binary);
     if (!archivo.is_open())
     {
         cout << "No se pudo guardar conductores.dat.\n";
-        return;
+        return false;
     }
-    Conductor arreglo[MAX_CONDUCTORES];
-    int total = 0;
-    conductores.copiarA(arreglo, total);
-    for (int i = 0; i < total; i++)
-    {
-        string registro = to_string(arreglo[i].getCodigo()) + "|" +
-                          arreglo[i].getProveedor() + "|" +
-                          arreglo[i].getNombre();
-        registro.resize(60, ' '); // longitud fija: rellena o recorta a 60
-        archivo.write(registro.c_str(), 60);
-    }
+    for (size_t i = 0; i < registros.size(); i++)
+        archivo.write(registros[i].c_str(), 60);
     archivo.close();
+    if (!archivo)
+    {
+        cout << "Ocurrio un error al escribir conductores.dat.\n";
+        return false;
+    }
+    return true;
 }
 
 void leerCatalogoCD()

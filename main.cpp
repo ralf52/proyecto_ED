@@ -32,6 +32,19 @@ int main()
     Grafo grafo;                   // Matriz y Lista de adyacencia
     Arbol arbol;                   // Arbol binario de busqueda
 
+    bool catalogoCargado = cargarCatalogoCD(conductores);
+    if (catalogoCargado)
+    {
+        Conductor arreglo[MAX_CONDUCTORES];
+        int total = 0;
+        conductores.copiarA(arreglo, total);
+        for (int i = 0; i < total; i++)
+            rotacion.agregarFinal(arreglo[i].getCodigo());
+    }
+    else
+        cout << "El catalogo no se pudo cargar; se deshabilito su guardado "
+                "para evitar perder datos.\n";
+
     for (int i = 0; i < MAX_ZONAS; i++)
         catalogoZonas.agregarFinal(grafo.getNombre(i));
 
@@ -279,10 +292,15 @@ int main()
             break;
         }
         case 11:
-            guardarCatalogoCD(conductores);
-            cout << "Se guardo conductores.dat (el log se guarda solo).\n";
-            cout << "Tarifa por km: $" << tarifaKm << "\n\n";
-            leerCatalogoCD();
+            if (!catalogoCargado)
+                cout << "No se guardo conductores.dat porque el catalogo "
+                        "original no se pudo cargar.\n";
+            else if (guardarCatalogoCD(conductores))
+            {
+                cout << "Se guardo conductores.dat (el log se guarda solo).\n";
+                cout << "Tarifa por km: $" << tarifaKm << "\n\n";
+                leerCatalogoCD();
+            }
             break;
         case 12:
             cout << "\nPrograma terminado.\n";
