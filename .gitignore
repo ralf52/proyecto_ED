@@ -21,6 +21,4 @@ output/
 *.o
 
 # Data
-*.txt
-*.dat
 !proyecto_ED/config.txt

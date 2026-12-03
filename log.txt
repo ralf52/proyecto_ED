@@ -1,0 +1,35 @@
+Sistema iniciado
+Sistema cerrado
+Sistema iniciado
+Sistema iniciado
+Sistema cerrado
+Sistema iniciado
+Sistema cerrado
+Sistema iniciado
+Sistema iniciado
+Pasajero registrado: memo
+Pasajero registrado: lucia
+Conductor registrado: enrique
+Sistema cerrado
+Sistema iniciado
+Conductor registrado: memo
+Sistema cerrado
+Sistema iniciado
+Sistema iniciado
+Pasajero registrado: memo
+Solicitud de viaje encolada
+Viaje asignado al conductor: memo
+Viaje finalizado: 1
+Conductor registrado: guillermo
+Sistema cerrado
+Sistema iniciado
+Pasajero registrado: memo
+Conductor registrado: enrique perez
+Conductor registrado: lucia
+Sistema cerrado
+Sistema iniciado
+Pasajero registrado: memo
+Solicitud de viaje encolada
+Viaje asignado al conductor: enrique perez
+Viaje finalizado: 1
+Sistema cerrado
